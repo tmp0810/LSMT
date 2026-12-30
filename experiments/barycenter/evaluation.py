@@ -2,8 +2,8 @@
 import numpy as np
 import torch
 
-from lsot.gaussians import gaussian_pair_costs
-from lsot.projections import sample_projection_bank
+from lsmt.gaussians import gaussian_pair_costs
+from lsmt.projections import sample_projection_bank
 from .fast_solver import FastObjective
 
 

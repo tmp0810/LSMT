@@ -31,7 +31,7 @@ def _number(value):
 
 
 def summarize_pairs(rows):
-    """Pair LSOT and MW2 on the same images and GMM seed; weight pairs equally."""
+    """Pair LSMT and MW2 on the same images and GMM seed; weight pairs equally."""
     references = {}
     for row in rows:
         if row["method"] == "MW2":
@@ -94,14 +94,13 @@ def summarize_pairs(rows):
 
 
 def _fingerprint(config, source_hash, target_hash):
-    # Preserve the historical fingerprint of retained avg/min runs. The old
-    # pair runner disabled reference downloads and included these unused
-    # optimizer defaults in its signature.
+    # Preserve the historical solver settings in the fingerprint, but version
+    # the method labels so cached runs using the previous names are not reused.
     settings = asdict(config) | {
         "download_reference": False, "opt_steps": 20, "opt_samples": 8,
         "opt_epsilon": 0.05, "opt_learning_rate": 0.05, "opt_max_gradient_norm": 10.0,
     }
-    content = {"config": settings, "source_sha256": source_hash,
+    content = {"method_label_schema": "LSMT", "config": settings, "source_sha256": source_hash,
                "target_sha256": target_hash}
     return sha256(json.dumps(content, sort_keys=True).encode("utf-8")).hexdigest()
 

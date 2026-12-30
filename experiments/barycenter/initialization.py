@@ -1,12 +1,12 @@
-"""Shared deterministic greedy initialization for min/avg-LSOT grids."""
+"""Shared deterministic greedy initialization for min/avg-LSMT grids."""
 from dataclasses import dataclass
 import time
 
 import numpy as np
 import torch
 
-from lsot.gaussians import GMM
-from lsot.plans import SparsePlan
+from lsmt.gaussians import GMM
+from lsmt.plans import SparsePlan
 from .fast_solver import on_device, solve_mixed
 
 

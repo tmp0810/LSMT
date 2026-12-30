@@ -5,10 +5,10 @@ import time
 import numpy as np
 import torch
 
-from lsot.devices import synchronize
-from lsot.gaussians import GMM
-from lsot.plans import _monotone_entries, _projected_plan_entries
-from lsot.projections import sample_projection_bank
+from lsmt.devices import synchronize
+from lsmt.gaussians import GMM
+from lsmt.plans import _monotone_entries, _projected_plan_entries
+from lsmt.projections import sample_projection_bank
 from .fast_geometry import TensorGMM, pair_costs, project_components
 
 
@@ -109,7 +109,7 @@ def covariance_step(covariance, gradient, rate):
 
 
 def solve_mixed(inputs, initial, cfg, weights=None, *, kind='B', mode='min'):
-    """Fit min/avg-LSOT; validate with the same mode on a fixed independent bank."""
+    """Fit min/avg-LSMT; validate with the same mode on a fixed independent bank."""
     device = initial.weights.device
     synchronize(device)
     started = time.perf_counter()

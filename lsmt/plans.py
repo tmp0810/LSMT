@@ -103,14 +103,14 @@ def average_projected_plans(x, y, a, b):
     return SparsePlan.from_entries(rows, cols, mass / x.shape[1], (len(a), len(b)))
 
 
-def average_lsot(source, target, bank, kind):
+def average_lsmt(source, target, bank, kind):
     x = project_gaussians(source.means, source.covariances, bank, kind)
     y = project_gaussians(target.means, target.covariances, bank, kind)
     return average_projected_plans(x, y, source.weights, target.weights)
 
 
 @dataclass(frozen=True)
-class MinimumLSOTResult:
+class MinimumLSMTResult:
     plan: SparsePlan
     cost_squared: torch.Tensor
     projection_index: int
@@ -125,17 +125,17 @@ def minimum_projected_plan(x, y, source, target):
     selected = int(torch.argmin(costs).item())
     keep = directions == selected
     plan = SparsePlan.from_entries(rows[keep], cols[keep], mass[keep], (source.count, target.count))
-    return MinimumLSOTResult(plan, costs[selected], selected, costs)
+    return MinimumLSMTResult(plan, costs[selected], selected, costs)
 
 
-def minimum_lsot(source, target, bank, kind):
+def minimum_lsmt(source, target, bank, kind):
     x = project_gaussians(source.means, source.covariances, bank, kind)
     y = project_gaussians(target.means, target.covariances, bank, kind)
     return minimum_projected_plan(x, y, source, target)
 
 
 @dataclass(frozen=True)
-class TopKLSOTResult:
+class TopKLSMTResult:
     plan: SparsePlan
     cost_squared: torch.Tensor
     projection_indices: torch.Tensor
@@ -153,10 +153,10 @@ def topk_projected_plan(x, y, source, target, k):
     keep = torch.isin(directions, selected)
     plan = SparsePlan.from_entries(rows[keep], cols[keep], mass[keep] / k,
                                    (source.count, target.count))
-    return TopKLSOTResult(plan, costs[selected].mean(), selected, costs)
+    return TopKLSMTResult(plan, costs[selected].mean(), selected, costs)
 
 
-def topk_lsot(source, target, bank, kind, k):
+def topk_lsmt(source, target, bank, kind, k):
     x = project_gaussians(source.means, source.covariances, bank, kind)
     y = project_gaussians(target.means, target.covariances, bank, kind)
     return topk_projected_plan(x, y, source, target, k)
@@ -174,7 +174,7 @@ def solve_mw2(source, target):
 
 
 def solve_mw2_batched(source, target):
-    """Exact component OT using the same Gaussian cost kernel as LSOT."""
+    """Exact component OT using the same Gaussian cost kernel as LSMT."""
     import ot
 
     device = source.weights.device

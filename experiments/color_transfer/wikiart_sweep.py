@@ -129,7 +129,7 @@ def build_parser():
     group.add_argument("--pair-indices", type=int, nargs="+")
     group.add_argument("--all-pairs", action="store_true")
     parser.add_argument("--aggregations", nargs="+", choices=("avg", "min"),
-                        help="Override the config's average/minimum LSOT methods")
+                        help="Override the config's average/minimum LSMT methods")
     parser.add_argument("--projections", type=int, help="Override solver L, not evaluation directions")
     parser.add_argument("--seeds", type=int, nargs="+", help="Optional data/GMM seeds override")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda", "cuda:0"))

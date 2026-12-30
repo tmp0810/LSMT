@@ -3,8 +3,8 @@ from dataclasses import dataclass
 
 import torch
 
-from lsot.gaussians import gaussian_pair_costs
-from lsot.projections import project_gaussians
+from lsmt.gaussians import gaussian_pair_costs
+from lsmt.projections import project_gaussians
 
 
 @dataclass

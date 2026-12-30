@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "lsot-gmm"
+name = "lsmt"
 version = "0.1.0"
 description = "Lifted sliced optimal transport for Gaussian mixtures"
 requires-python = ">=3.10"
@@ -16,13 +16,13 @@ dependencies = [
 test = ["pytest>=7"]
 
 [project.scripts]
-lsot-color-transfer = "experiments.color_transfer.wikiart_sweep:main"
+lsmt-color-transfer = "experiments.color_transfer.wikiart_sweep:main"
 
 [tool.setuptools]
 py-modules = ["gmmot"]
 
 [tool.setuptools.packages.find]
-include = ["lsot*", "param_proj*", "distribution_proj*", "experiments*"]
+include = ["lsmt*", "param_proj*", "distribution_proj*", "experiments*"]
 
 [tool.setuptools.package-data]
 "experiments.color_transfer" = ["configs/*.json", "wikiart/*.txt"]

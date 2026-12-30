@@ -1,20 +1,20 @@
 # Lifted Sliced Optimal Transport for Mixtures of Gaussians
 
-Implementation of **Lifted Sliced Mixture Transport (LSMT)** LSMT constructs couplings by solving one-dimensional transport problems between projected Gaussian components, lifting the plans to the original mixtures, and evaluating them with the Gaussian Wasserstein ground cost.
+Implementation of **Lifted Sliced Mixture Transport (LSMT)**. LSMT constructs couplings by solving one-dimensional transport problems between projected Gaussian components, lifting the plans to the original mixtures, and evaluating them with the Gaussian Wasserstein ground cost.
 
-Code labels map to the paper as follows: `Mix` = $G$, `SMix` = $G_{\mathrm{1D}}$, `B` = $B$, `B1D` = $\mathrm{B1D}$. In the paper, underlined LSMT denotes minimum aggregation (`min-LSOT-*`); non-underlined LSMT denotes average aggregation (`avg-LSOT-*`, or `LSOT-*` in color-transfer outputs). MW2 is the reference.
+Code labels map to the paper as follows: `Mix` = $G$, `SMix` = $G_{\mathrm{1D}}$, `B` = $B$, `B1D` = $\mathrm{B1D}$. In the paper, underlined LSMT denotes minimum aggregation (`min-LSMT-*`); non-underlined LSMT denotes average aggregation (`avg-LSMT-*`, or `LSMT-*` in color-transfer outputs). MW2 is the reference.
 
 ## Installation
 
 Python 3.10 or newer is required.
 
 ```bash
-git clone https://github.com/tmp0810/LSOT_GMM.git
-cd LSOT_GMM
+git clone https://github.com/tmp0810/LSMT.git
+cd LSMT
 python -m pip install -e .
 ```
 
-Run the commands from the repository root. In Colab/Jupyter, prefix shell commands with `!` and use `%cd` to change directories.
+Run the commands from the repository root. Existing clones should update their remote URL with `git remote set-url origin https://github.com/tmp0810/LSMT.git` and reinstall the package. Outputs generated before the rename use the previous method identifiers; use a fresh output directory for new runs to avoid mixing cached results. In Colab/Jupyter, prefix shell commands with `!` and use `%cd` to change directories.
 
 ## Experiments 
 
@@ -75,14 +75,14 @@ python -m experiments.color_transfer.wikiart_sweep \
 
 python -m experiments.barycenter.simple_initialization_grid \
     --config experiments/barycenter/configs/simple_initialization_grid.json \
-    --methods MW2 avg-LSOT-Mix avg-LSOT-SMix avg-LSOT-B avg-LSOT-B1D \
+    --methods MW2 avg-LSMT-Mix avg-LSMT-SMix avg-LSMT-B avg-LSMT-B1D \
     --output-dir results/barycenter_paper_avg_grid
 
 python -m experiments.texture.run \
     --config experiments/texture/configs/paper.json \
-    --methods MW2 avg-LSOT-Mix avg-LSOT-SMix avg-LSOT-B avg-LSOT-B1D \
+    --methods MW2 avg-LSMT-Mix avg-LSMT-SMix avg-LSMT-B avg-LSMT-B1D \
     --output-dir results/texture_paper_avg
 ```
 
 
-Core modules are in `lsot/`, `param_proj/` and `distribution_proj/`; all four runners are under `experiments/`.
+Core modules are in `lsmt/`, `param_proj/` and `distribution_proj/`; all four runners are under `experiments/`.

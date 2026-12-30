@@ -12,9 +12,9 @@ import numpy as np
 import torch
 from threadpoolctl import threadpool_limits
 
-from lsot import GMM, BarycentricMap, average_lsot, minimum_lsot, solve_mw2
-from lsot.plans import solve_mw2_batched
-from lsot.projections import PROJECTION_KINDS, sample_projection_bank
+from lsmt import GMM, BarycentricMap, average_lsmt, minimum_lsmt, solve_mw2
+from lsmt.plans import solve_mw2_batched
+from lsmt.projections import PROJECTION_KINDS, sample_projection_bank
 from .data import fit_gmm, guided_output, read_rgb, save_rgb
 from .evaluation import ColorEvaluator, benchmark, save_comparison, synchronize, time_summary
 
@@ -176,7 +176,7 @@ def _projection_seed_summary(rows):
     """Separate bank seeds; MW2 is listed once with an empty projection seed.
 
     Within each bank seed, statistics are across data seeds only. The main
-    summary instead pools (data seed, projection seed) runs for LSOT; its
+    summary instead pools (data seed, projection seed) runs for LSMT; its
     standard deviations are descriptive, not independent-replicate errors.
     """
     groups = {}
@@ -220,7 +220,7 @@ def run_experiment(config):
         "input_sha256": {str(p): hashlib.sha256(Path(p).read_bytes()).hexdigest()
                          for p in (config.source, config.target)},
         "timing": "Wall clock with CUDA synchronization. Transport includes cost evaluation. "
-                  "Minimum LSOT includes constructing and scoring all candidate lifts. "
+                  "Minimum LSMT includes constructing and scoring all candidate lifts. "
                   "Banks are sampled before timing and bank sampling is reported separately. "
                   "Pipeline excludes file I/O, plotting and evaluation; includes GMM fitting, "
                   "input transfers, transport, map setup/application and optional guided filtering.",
@@ -235,7 +235,7 @@ def run_experiment(config):
         "projection_seed_policy": "projection_seed accepts an integer or list. Effective bank seed "
                                   "equals projection_seed + data seed (legacy convention). GMMs, "
                                   "evaluation samples and MW2 are shared across bank seeds. "
-                                  "paper_results.tsv pools LSOT runs; projection_seed_results.tsv "
+                                  "paper_results.tsv pools LSMT runs; projection_seed_results.tsv "
                                   "separates bank seeds. Pooled standard deviations are descriptive.",
         "distribution_projections": "Bonet et al. Gaussian ray laws: B at base N(0,I_3), "
                                     "B1D at base N(0,1), with full theta.T Sigma theta. "
@@ -285,7 +285,7 @@ def run_experiment(config):
             for kind, count, aggregation, projection_seed in jobs:
                 original_cost_error = original_plan_l1 = None
                 prefix = {"avg": "", "min": "min-"}
-                method = "MW2" if kind == "MW2" else f"{prefix[aggregation]}LSOT-{kind}"
+                method = "MW2" if kind == "MW2" else f"{prefix[aggregation]}LSMT-{kind}"
                 name = method if count == 0 else f"{method}_L{count}"
                 method_folder = folder
                 display_name = name
@@ -308,9 +308,9 @@ def run_experiment(config):
 
                     def solver():
                         if aggregation == "min":
-                            result = minimum_lsot(source, target, selected_bank, kind)
+                            result = minimum_lsmt(source, target, selected_bank, kind)
                             return result.plan, float(result.cost_squared.item()), result
-                        plan = average_lsot(source, target, selected_bank, kind)
+                        plan = average_lsmt(source, target, selected_bank, kind)
                         return plan, float(plan.cost(source, target).item()), None
 
                 (plan, cost, selection), transport_times = benchmark(

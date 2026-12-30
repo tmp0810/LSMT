@@ -1,7 +1,7 @@
 {
   "cases": ["synthetic", "images"],
   "component_counts": [5, 10, 30, 40],
-  "methods": ["MW2", "min-LSOT-Mix", "min-LSOT-SMix", "min-LSOT-B", "min-LSOT-B1D"],
+  "methods": ["MW2", "min-LSMT-Mix", "min-LSMT-SMix", "min-LSMT-B", "min-LSMT-B1D"],
   "grid_size": 7,
   "density_grid": 100,
   "repeats": 1,

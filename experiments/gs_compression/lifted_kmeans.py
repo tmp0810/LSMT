@@ -16,7 +16,7 @@ import math
 
 import torch
 
-import lsot.projections as lproj
+import lsmt.projections as lproj
 from .gaussians import eigh
 
 PAIR_BATCH = 1 << 21

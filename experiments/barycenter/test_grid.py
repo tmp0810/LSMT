@@ -10,9 +10,9 @@ import pytest
 import torch
 
 from gmmot import create_cost_matrix_from_gmm, solveMMOT
-from lsot.gaussians import GMM
-from lsot.plans import average_lsot, minimum_lsot
-from lsot.projections import PROJECTION_KINDS, sample_projection_bank, project_gaussians
+from lsmt.gaussians import GMM
+from lsmt.plans import average_lsmt, minimum_lsmt
+from lsmt.projections import PROJECTION_KINDS, sample_projection_bank, project_gaussians
 from .data import (synthetic_example, image_cloud, bilinear_weights, grid_nodes, load_gmm,
                    prepare_data)
 from .evaluation import evaluate
@@ -165,8 +165,8 @@ def test_lifted_loss_and_gradients(kind, mode, dense_threshold):
                           initial.covariances.clone().requires_grad_())
     actual = FastObjective(inputs, weights, bank, kind, mode,
                            dense_threshold=dense_threshold)(candidate)
-    expected = sum(w*(average_lsot(g, candidate, bank, kind).cost(g, candidate)
-                      if mode == "avg" else minimum_lsot(g, candidate, bank, kind).cost_squared)
+    expected = sum(w*(average_lsmt(g, candidate, bank, kind).cost(g, candidate)
+                      if mode == "avg" else minimum_lsmt(g, candidate, bank, kind).cost_squared)
                    for g, w in zip(inputs, weights))
     torch.testing.assert_close(actual, expected, atol=1e-12, rtol=1e-12)
     actual.backward()
@@ -193,7 +193,7 @@ def test_greedy_initializer_and_bundled_inputs(tmp_path):
 def test_grid_entry_point_and_resume(tmp_path):
     argv = ["--cases", "synthetic", "images", "--component-counts", "4",
             "--grid-size", "3", "--steps", "1", "--methods",
-            "MW2", "min-LSOT-B", "avg-LSOT-B", "--output-dir", str(tmp_path),
+            "MW2", "min-LSMT-B", "avg-LSMT-B", "--output-dir", str(tmp_path),
             "--no-plots"]
     subprocess.run([sys.executable, '-m', 'experiments.barycenter.simple_initialization_grid', *argv], check=True)
     frame = pd.read_csv(tmp_path/"metrics.csv")
@@ -202,8 +202,8 @@ def test_grid_entry_point_and_resume(tmp_path):
     assert len(active) == 30
     assert np.isfinite(active.final_mw2).all()
     assert (active.total_ms >= active.transport_ms).all()
-    mins = active[active.name == "min-LSOT-B"].sort_values(["case", "row", "col"])
-    avgs = active[active.name == "avg-LSOT-B"].sort_values(["case", "row", "col"])
+    mins = active[active.name == "min-LSMT-B"].sort_values(["case", "row", "col"])
+    avgs = active[active.name == "avg-LSMT-B"].sort_values(["case", "row", "col"])
     np.testing.assert_allclose(mins.initial_mw2, avgs.initial_mw2, atol=1e-12)
     for column in ["grid_total_ms_mean", "grid_transport_ms_median", "final_mw2_mean"]:
         assert column in pd.read_csv(tmp_path/"summary.csv")

@@ -1,7 +1,7 @@
 import os, sys
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 import csv
-N={"MW2":"MW2","min-LSOT-Mix":"LSMT2,G","min-LSOT-SMix":"LSMT2,G1D","min-LSOT-B":"LSMT1,B","min-LSOT-B1D":"LSMT1,B1D"}
+N={"MW2":"MW2","min-LSMT-Mix":"LSMT2,G","min-LSMT-SMix":"LSMT2,G1D","min-LSMT-B":"LSMT1,B","min-LSMT-B1D":"LSMT1,B1D"}
 ORD=list(N.values())
 P1={5:[(2.17,.06667),(4.66,.07006),(4.62,.07548),(6.41,.06717),(6.24,.07493)],
 100:[(16.18,.05223),(8.75,.05942),(7.89,.05613),(17.04,.05646),(8.23,.05733)],

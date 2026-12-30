@@ -103,7 +103,7 @@ def test_sweep_cli_and_resume(tmp_path):
     metrics = read_rows(output / "metrics.csv")
     assert len(metrics) == 18
     assert {row["method"] for row in metrics} == {"MW2", *(
-        f"{prefix}LSOT-{kind}" for prefix in ("", "min-") for kind in ("Mix", "SMix", "B", "B1D"))}
+        f"{prefix}LSMT-{kind}" for prefix in ("", "min-") for kind in ("Mix", "SMix", "B", "B1D"))}
     assert all(float(row["color_w2"]) >= 0 and float(row["color_sw2"]) >= 0 for row in metrics)
     assert all(float(row["guided_color_w2"]) >= 0 for row in metrics)
     assert all(float(row["marginal_l1_error"]) < 1e-8 for row in metrics)

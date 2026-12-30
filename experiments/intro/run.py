@@ -14,10 +14,10 @@ import torch
 from scipy.stats import multivariate_normal, norm
 from threadpoolctl import threadpool_limits
 
-from lsot import (GMM, BarycentricMap, average_lsot, minimum_lsot,
-                  optimized_minimum_lsot, solve_mw2)
-from lsot.gaussians import covariance_roots, symmetric_sqrt
-from lsot.projections import PROJECTION_KINDS, sample_projection_bank
+from lsmt import (GMM, BarycentricMap, average_lsmt, minimum_lsmt,
+                  optimized_minimum_lsmt, solve_mw2)
+from lsmt.gaussians import covariance_roots, symmetric_sqrt
+from lsmt.projections import PROJECTION_KINDS, sample_projection_bank
 from .presentation import DEFAULT_TIMES, export_paper_comparison, export_sequences, validate_times
 
 
@@ -248,13 +248,13 @@ def _run_case(case, source, target, args, output):
         for mode in MODES:
             t0 = time.perf_counter()
             if mode == "avg":
-                plan = average_lsot(source, target, bank, kind)
+                plan = average_lsmt(source, target, bank, kind)
                 initial_cost, best_iteration = None, None
             elif mode == "min":
-                result = minimum_lsot(source, target, bank, kind)
+                result = minimum_lsmt(source, target, bank, kind)
                 plan, initial_cost, best_iteration = result.plan, None, None
             else:
-                result = optimized_minimum_lsot(
+                result = optimized_minimum_lsmt(
                     source, target, bank, kind, steps=args.opt_steps,
                     samples=args.opt_samples, epsilon=args.opt_epsilon,
                     learning_rate=args.opt_learning_rate, seed=args.seed)
@@ -262,7 +262,7 @@ def _run_case(case, source, target, args, output):
                 initial_cost = float(result.initial_cost_squared)
                 best_iteration = result.best_iteration
             elapsed = 1000 * (time.perf_counter() - t0)
-            record(f"{mode}-LSOT-{kind}_L{args.L}", kind, mode, plan, elapsed,
+            record(f"{mode}-LSMT-{kind}_L{args.L}", kind, mode, plan, elapsed,
                    initial_cost, best_iteration)
     _comparison_figures(case, source, target, plans, x, points, output)
     sequences = {}
@@ -275,7 +275,7 @@ def _run_case(case, source, target, args, output):
     export_sequences(case, x, points, args.times, sequences, output, grid_w2=grid_w2)
     if grid_w2 is not None:
         export_paper_comparison(case, x, args.times,
-                                (grid_w2, sequences["MW2"], sequences[f"min-LSOT-B1D_L{args.L}"]),
+                                (grid_w2, sequences["MW2"], sequences[f"min-LSMT-B1D_L{args.L}"]),
                                 output)
     return records
 

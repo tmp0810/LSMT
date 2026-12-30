@@ -1,4 +1,4 @@
-"""Run the one-scale MW2 / min-LSOT / avg-LSOT texture benchmark."""
+"""Run the one-scale MW2 / min-LSMT / avg-LSMT texture benchmark."""
 import argparse
 import json
 import math
@@ -10,8 +10,8 @@ import pandas as pd
 import torch
 from threadpoolctl import threadpool_limits
 
-from lsot.devices import resolve_device, synchronize
-from lsot.projections import sample_projection_bank
+from lsmt.devices import resolve_device, synchronize
+from lsmt.projections import sample_projection_bank
 from .data import adsn, extract_patches, load_rgb, save_rgb, texture_path
 from .evaluation import TextureMetrics
 from .synthesis import METHODS, fit_gmm, synthesize

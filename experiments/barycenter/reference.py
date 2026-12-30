@@ -12,8 +12,8 @@ import numpy as np
 from scipy.optimize import OptimizeWarning, linprog
 from scipy.sparse import coo_matrix
 
-from lsot.devices import synchronize
-from lsot.gaussians import GMM
+from lsmt.devices import synchronize
+from lsmt.gaussians import GMM
 from .tuple_costs import BatchedGaussianTuples, tuple_constraints
 
 

@@ -12,7 +12,7 @@ import zlib
 
 import numpy as np
 from PIL import Image
-from lsot.gaussians import GMM
+from lsmt.gaussians import GMM
 from .utils import write_json
 
 ASSET_FILE = Path(__file__).with_name("assets") / "notebook_masks.json"

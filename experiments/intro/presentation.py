@@ -95,7 +95,7 @@ def _strip(case, x, times, rows, labels, path, vmax, *, axis_labels=True, labels
 
 
 def _paper_folders(count):
-    return ("grid-W2", "MW2", f"min-LSOT-B1D_L{count}")
+    return ("grid-W2", "MW2", f"min-LSMT-B1D_L{count}")
 
 
 def export_paper_comparison(case, x, times, rows, output):

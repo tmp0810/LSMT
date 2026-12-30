@@ -14,14 +14,14 @@ import torch
 from scipy.special import ndtr
 from threadpoolctl import threadpool_limits
 
-from lsot import SparsePlan, average_lsot, minimum_lsot, solve_mw2
-from lsot.maps import gaussian_pair_maps
-from lsot.projections import PROJECTION_KINDS, sample_projection_bank
+from lsmt import SparsePlan, average_lsmt, minimum_lsmt, solve_mw2
+from lsmt.maps import gaussian_pair_maps
+from lsmt.projections import PROJECTION_KINDS, sample_projection_bank
 from .run import examples
 
 
 METHODS = ("W2", "MW2") + tuple(
-    f"{mode}-LSOT-{kind}" for mode in ("min", "avg") for kind in PROJECTION_KINDS
+    f"{mode}-LSMT-{kind}" for mode in ("min", "avg") for kind in PROJECTION_KINDS
 )
 
 
@@ -105,8 +105,8 @@ def component_plans(source, target, *, count, seed, plans_dir=None):
     plans = {"MW2": solve_mw2(source, target)[0]}
     for kind in PROJECTION_KINDS:
         bank = sample_projection_bank(1, count, kind=kind, seed=seed)
-        plans[f"min-LSOT-{kind}"] = minimum_lsot(source, target, bank, kind).plan
-        plans[f"avg-LSOT-{kind}"] = average_lsot(source, target, bank, kind)
+        plans[f"min-LSMT-{kind}"] = minimum_lsmt(source, target, bank, kind).plan
+        plans[f"avg-LSMT-{kind}"] = average_lsmt(source, target, bank, kind)
     return {name: plans[name] for name in METHODS[1:]}
 
 

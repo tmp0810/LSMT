@@ -98,7 +98,7 @@ class _ArtworkImageParser(HTMLParser):
 
 def _read_url(url, *, timeout, opener, max_bytes):
     request = Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; LSOT-GMM-WikiArt/1.0)",
+        "User-Agent": "Mozilla/5.0 (compatible; LSMT-WikiArt/1.0)",
         "Accept": "text/html,image/*;q=0.9,*/*;q=0.8",
     })
     with opener(request, timeout=timeout) as response:

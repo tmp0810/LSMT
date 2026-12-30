@@ -1,4 +1,4 @@
-"""Bilinear barycenter grids with full MW2 and greedy min/avg-LSOT variants."""
+"""Bilinear barycenter grids with full MW2 and greedy min/avg-LSMT variants."""
 import argparse
 import json
 from pathlib import Path
@@ -9,9 +9,9 @@ import pandas as pd
 import torch
 from threadpoolctl import threadpool_limits
 
-from lsot.devices import resolve_device
-from lsot.gaussians import GMM
-from lsot.projections import PROJECTION_KINDS
+from lsmt.devices import resolve_device
+from lsmt.gaussians import GMM
+from lsmt.projections import PROJECTION_KINDS
 from .data import gaussian_example, grid_nodes, load_gmm, save_gmm, prepare_data
 from .evaluation import evaluate
 from .fast_solver import on_device, solve_mixed
@@ -23,10 +23,10 @@ from .utils import fingerprint, read_record, write_json
 
 PACKAGE = Path(__file__).resolve().parent
 DEFAULT = PACKAGE/'configs/simple_initialization_grid.json'
-LSOT_METHODS = {f'{mode}-LSOT-{kind}': (kind, mode)
+LSMT_METHODS = {f'{mode}-LSMT-{kind}': (kind, mode)
                 for mode in ('min', 'avg') for kind in PROJECTION_KINDS}
 GREEDY = GREEDY_CONFIG['name']
-METHODS = ('MW2', *LSOT_METHODS)
+METHODS = ('MW2', *LSMT_METHODS)
 CASES = ('gaussian', 'synthetic', 'images')
 
 
@@ -38,7 +38,7 @@ def parse_args(argv=None):
     parser.add_argument('--component-counts', nargs='+', type=int)
     parser.add_argument('--grid-size', type=int)
     parser.add_argument('--repeats', type=int)
-    parser.add_argument('--device', help='cpu, cuda, or cuda:N for min/avg-LSOT optimization')
+    parser.add_argument('--device', help='cpu, cuda, or cuda:N for min/avg-LSMT optimization')
     parser.add_argument('--mw2-gaussian-device', help='CPU or CUDA for MW2 tuple geometry (auto follows --device)')
     parser.add_argument('--mw2-tuple-batch-size', type=int, help='Maximum simultaneous MW2 tuples on CUDA')
     parser.add_argument('--steps', type=int, help='Override the optimization budget for all cases')
@@ -143,7 +143,7 @@ def fit_node(name, inputs, weights, optimization, mw2, *, device='cpu',
             covariance_iterations=solved.covariance_iterations,
             covariance_tolerance_met=solved.covariance_tolerance_met,
             marginal_error=solved.marginal_error, **times)
-    kind, mode = LSOT_METHODS[name]
+    kind, mode = LSMT_METHODS[name]
     initial, result, history, stats = fit_initialized(
         inputs, optimization, weights,
         kind=kind, mode=mode, device=device)
@@ -315,7 +315,7 @@ def main(argv=None):
         fit_mw2([tiny]*2, dict(gaussian_iterations=2, gaussian_tolerance=0.), [.5, .5],
                 gaussian_device=mw2_device if mw2_device != 'cpu' else None,
                 tuple_batch_size=config['mw2_tuple_batch_size'])
-        warmups = dict.fromkeys(LSOT_METHODS[name]
+        warmups = dict.fromkeys(LSMT_METHODS[name]
                                  for name in config['methods'] if name != 'MW2')
         if warmups and config['device'] != 'cpu':
             tiny = on_device(tiny, config['device'])

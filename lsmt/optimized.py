@@ -10,7 +10,7 @@ from .projections import project_gaussians, PROJECTION_KINDS
 
 
 @dataclass(frozen=True)
-class OptimizedLSOTResult:
+class OptimizedLSMTResult:
     plan: SparsePlan
     cost_squared: torch.Tensor
     initial_projection_index: int
@@ -77,7 +77,7 @@ def _evaluate(source, target, raw, kind):
     return minimum_projected_plan(x, y, source, target), bank
 
 
-def optimized_minimum_lsot(source, target, bank, kind, *, steps=20, samples=8,
+def optimized_minimum_lsmt(source, target, bank, kind, *, steps=20, samples=8,
                            epsilon=0.05, learning_rate=0.05, seed=0,
                            max_gradient_norm=10.0):
     if kind not in PROJECTION_KINDS:
@@ -123,6 +123,6 @@ def optimized_minimum_lsot(source, target, bank, kind, *, steps=20, samples=8,
         best_cost, best_plan, best_bank = final_result.cost_squared, final_result.plan, final_bank
         best_iteration = steps
     history.append(best_cost)
-    return OptimizedLSOTResult(best_plan, best_cost, initial.projection_index,
+    return OptimizedLSMTResult(best_plan, best_cost, initial.projection_index,
                                initial.cost_squared, initial.projection_costs,
                                best_iteration, torch.stack(history), best_bank)

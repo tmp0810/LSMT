@@ -8,14 +8,14 @@ from sklearn.exceptions import ConvergenceWarning
 from sklearn.mixture import GaussianMixture
 import torch
 
-from lsot import BarycentricMap, GMM, SparsePlan, average_lsot, minimum_lsot
-from lsot.devices import synchronize
-from lsot.plans import solve_mw2_batched as mw2_plan
-from lsot.projections import PROJECTION_KINDS
+from lsmt import BarycentricMap, GMM, SparsePlan, average_lsmt, minimum_lsmt
+from lsmt.devices import synchronize
+from lsmt.plans import solve_mw2_batched as mw2_plan
+from lsmt.projections import PROJECTION_KINDS
 from .data import aggregate_patches
 
 
-METHODS = ("MW2",) + tuple(f"{mode}-LSOT-{kind}" for mode in ("min", "avg")
+METHODS = ("MW2",) + tuple(f"{mode}-LSMT-{kind}" for mode in ("min", "avg")
                           for kind in PROJECTION_KINDS)
 
 
@@ -54,11 +54,11 @@ def synthesize(source, target, source_patches, shape, patch_size, method, bank, 
     else:
         mode, _, kind = method.split("-")
         if mode == "min":
-            result = minimum_lsot(source, target, bank, kind)
+            result = minimum_lsmt(source, target, bank, kind)
             plan, direction = result.plan, result.projection_index
             cost = float(result.cost_squared)
         elif mode == "avg":
-            plan = average_lsot(source, target, bank, kind)
+            plan = average_lsmt(source, target, bank, kind)
             cost = float(plan.cost(source, target))
         else:
             raise ValueError(f"Unknown method: {method}")
