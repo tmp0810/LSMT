@@ -13,8 +13,8 @@ import numpy as np
 
 
 DEFAULT_TIMES = (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)
-PAPER_LABELS = (r"$\mathrm{W}_2$", r"$\mathrm{MW}_2$",
-                r"$\underline{\mathrm{LSMT}}_{1,\mathrm{B1D}}$")
+PAPER_LABELS = (r"$\mathrm{W}$", r"$\mathrm{MW}$",
+                r"$\underline{\mathrm{LSMT}}_{\mathrm{B1D}}$")
 
 
 def time_tag(t):
@@ -56,7 +56,7 @@ def _row_label(axis, label, fontsize):
         axis.annotate(label, xy=(-0.38, 0.5), xycoords="axes fraction",
                       rotation=90, ha="center", va="center", fontsize=fontsize)
         return
-    text = TextPath((0, 0), r"$\mathrm{LSMT}_{1,\mathrm{B1D}}$", size=fontsize)
+    text = TextPath((0, 0), r"$\mathrm{LSMT}_{\mathrm{B1D}}$", size=fontsize)
     base = TextPath((0, 0), r"$\mathrm{LSMT}$", size=fontsize).get_extents()
     rule = MplPath.unit_rectangle().transformed(
         Affine2D().scale(base.width, 0.045 * fontsize)
