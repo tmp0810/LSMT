@@ -20,7 +20,7 @@ Run the commands from the repository root. Existing clones should update their r
 
 The presets below reproduce the settings of the main-text experiments. The averaged variants in Appendix B use the same configs with the overrides shown below. `K` is the number of Gaussians in each input mixture and `L` the number of projections.
 
-### 1. 1D and 2D interpolation
+### 1. Interpolation
 
 Use the two-component 1D and 2D GMM examples from the MW2 introduction notebook. Compute both LSMT aggregations with `L=100`, seed 0, and fixed endpoint couplings; use pairwise Gaussian displacement interpolation at t = 0, 0.2, ..., 1. Evaluate on 100 grid points in 1D and a 50-by-50 grid in 2D, with an entropically regularized grid-W2 baseline (regularization 0.001).
 
