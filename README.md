@@ -18,7 +18,7 @@ Run the commands from the repository root. Existing clones should update their r
 
 ## Experiments 
 
-The presets below reproduce the settings of the main-text experiments (minimum LSMT in Tables 1–4). The averaged variants in Appendix B use the same configs with the overrides shown below. `K` is the number of Gaussians in each input mixture and `L` the number of projections.
+The presets below reproduce the settings of the main-text experiments. The averaged variants in Appendix B use the same configs with the overrides shown below. `K` is the number of Gaussians in each input mixture and `L` the number of projections.
 
 ### 1. 1D and 2D interpolation
 
@@ -63,6 +63,10 @@ python -m experiments.texture.run \
 ```
 
 **Outputs:** `results/texture_paper_min/`. Table 4: `summary.csv`, columns `transport_time` (mean per-run median transport-plan time in ms) and `patch_w2_mean`. Synthesized images, `metrics.csv`, `timings.csv`, ADSN metrics and comparison figures are also saved. StoRI references are cached under `data/texture/stori/` from the pinned manifest.
+
+### 5. 3DGS
+
+Check the implementation and README.md for 3DGS in `experiments/gs_compression` 
 
 ## Appendix B: average LSMT 
 
